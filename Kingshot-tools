@@ -1,0 +1,134 @@
+import React, { useState } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { motion } from "framer-motion";
+
+export default function KingshotTools() {
+  const [totalTroops, setTotalTroops] = useState("");
+  const [infRatio, setInfRatio] = useState("");
+  const [cavRatio, setCavRatio] = useState("");
+  const [archRatio, setArchRatio] = useState("");
+
+  const [results, setResults] = useState(null);
+
+  const calculateTroops = () => {
+    const total = parseInt(totalTroops);
+    const inf = parseInt(infRatio);
+    const cav = parseInt(cavRatio);
+    const arch = parseInt(archRatio);
+
+    if (!total || !inf || !cav || !arch) return;
+
+    const sum = inf + cav + arch;
+
+    const infantry = Math.floor((inf / sum) * total);
+    const cavalry = Math.floor((cav / sum) * total);
+    const archers = Math.floor((arch / sum) * total);
+
+    setResults({ infantry, cavalry, archers });
+  };
+
+  return (
+    <div className="min-h-screen flex bg-gradient-to-br from-[#0f001a] via-[#1a0033] to-black text-white">
+      {/* Sidebar */}
+      <div className="w-64 bg-[#140022] p-6 border-r border-purple-900">
+        <h1 className="text-2xl font-bold mb-8 text-purple-400">Kingshot Tools</h1>
+        <ul className="space-y-4">
+          <li className="text-purple-300 font-semibold">Troops Calculator</li>
+          <li className="text-gray-400">(More tools coming)</li>
+        </ul>
+      </div>
+
+      {/* Main Content */}
+      <div className="flex-1 flex items-center justify-center p-10">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="grid md:grid-cols-2 gap-8 w-full max-w-5xl"
+        >
+          {/* Configuration Card */}
+          <Card className="bg-[#1a0033] border border-purple-800 rounded-2xl shadow-xl">
+            <CardContent className="p-8 space-y-6">
+              <h2 className="text-xl font-bold text-purple-400">Configuration</h2>
+
+              <div>
+                <label className="block mb-2 text-sm text-purple-300">TOTAL TROOPS</label>
+                <Input
+                  type="number"
+                  placeholder="Enter total troops"
+                  value={totalTroops}
+                  onChange={(e) => setTotalTroops(e.target.value)}
+                  className="bg-black border-purple-700"
+                />
+              </div>
+
+              <div>
+                <label className="block mb-2 text-sm text-purple-300">
+                  Ratio — Infantry : Cavalry : Archers
+                </label>
+                <div className="grid grid-cols-3 gap-4">
+                  <Input
+                    type="number"
+                    placeholder="Infantry"
+                    value={infRatio}
+                    onChange={(e) => setInfRatio(e.target.value)}
+                    className="bg-black border-purple-700"
+                  />
+                  <Input
+                    type="number"
+                    placeholder="Cavalry"
+                    value={cavRatio}
+                    onChange={(e) => setCavRatio(e.target.value)}
+                    className="bg-black border-purple-700"
+                  />
+                  <Input
+                    type="number"
+                    placeholder="Archers"
+                    value={archRatio}
+                    onChange={(e) => setArchRatio(e.target.value)}
+                    className="bg-black border-purple-700"
+                  />
+                </div>
+              </div>
+
+              <Button
+                onClick={calculateTroops}
+                className="w-full bg-purple-700 hover:bg-purple-600 rounded-2xl"
+              >
+                Calculate
+              </Button>
+            </CardContent>
+          </Card>
+
+          {/* Results Card */}
+          <Card className="bg-[#1a0033] border border-purple-800 rounded-2xl shadow-xl">
+            <CardContent className="p-8 space-y-6">
+              <h2 className="text-xl font-bold text-purple-400">Results</h2>
+
+              {results ? (
+                <div className="space-y-4 text-lg">
+                  <div className="flex justify-between">
+                    <span>Infantry</span>
+                    <span className="text-purple-300">{results.infantry.toLocaleString()}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Cavalry</span>
+                    <span className="text-purple-300">{results.cavalry.toLocaleString()}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Archers</span>
+                    <span className="text-purple-300">{results.archers.toLocaleString()}</span>
+                  </div>
+                </div>
+              ) : (
+                <p className="text-gray-400">Enter values and press Calculate.</p>
+              )}
+            </CardContent>
+          </Card>
+        </motion.div>
+      </div>
+    </div>
+  );
+}
